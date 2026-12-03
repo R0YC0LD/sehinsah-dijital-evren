@@ -3,8 +3,27 @@
   "source": "spotify-api",
   "targetArtistId": "0FUsrstJwmg4WVHQMTYuUA",
   "allowCollaborations": false,
-  "generatedAt": "2026-11-20T03:37:57.622Z",
+  "generatedAt": "2026-12-03T21:40:46.388Z",
   "tracks": [
+    {
+      "id": "4x11ZQVptirADDXK34R4Mq",
+      "spotifyId": "4x11ZQVptirADDXK34R4Mq",
+      "uri": "spotify:track:4x11ZQVptirADDXK34R4Mq",
+      "spotifyUrl": "https://open.spotify.com/track/4x11ZQVptirADDXK34R4Mq",
+      "name": "İstemiyorum",
+      "durationMs": 162988,
+      "albumId": "1JQ8vjtfRONy0mpgL5OeBn",
+      "albumName": "İstemiyorum",
+      "artists": [
+        {
+          "id": "0FUsrstJwmg4WVHQMTYuUA",
+          "name": "Şehinşah"
+        }
+      ],
+      "targetArtistIsPrimary": true,
+      "containsTargetArtist": true,
+      "verified": true
+    },
     {
       "id": "7CgFbRhpd9ZGw0OU7aXbOG",
       "spotifyId": "7CgFbRhpd9ZGw0OU7aXbOG",
@@ -1588,6 +1607,6 @@
     }
   ],
   "counts": {
-    "total": 83
+    "total": 84
   }
 }

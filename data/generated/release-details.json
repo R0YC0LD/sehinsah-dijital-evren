@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-20T03:37:58.715Z",
+  "generatedAt": "2026-12-03T21:40:47.396Z",
   "details": {
     "5yotNaBNQlkf5VoWQc4ZaT": {
       "tracks": [
@@ -3922,6 +3922,29 @@
             }
           ],
           "spotifyUrl": "https://open.spotify.com/track/7CgFbRhpd9ZGw0OU7aXbOG"
+        }
+      ],
+      "label": null,
+      "copyrights": [
+        "© 2026 Şehinşah Music",
+        "℗ 2026 Şehinşah Music"
+      ]
+    },
+    "1JQ8vjtfRONy0mpgL5OeBn": {
+      "tracks": [
+        {
+          "id": "4x11ZQVptirADDXK34R4Mq",
+          "name": "İstemiyorum",
+          "trackNumber": 1,
+          "durationMs": 162988,
+          "explicit": true,
+          "artists": [
+            {
+              "id": "0FUsrstJwmg4WVHQMTYuUA",
+              "name": "Şehinşah"
+            }
+          ],
+          "spotifyUrl": "https://open.spotify.com/track/4x11ZQVptirADDXK34R4Mq"
         }
       ],
       "label": null,

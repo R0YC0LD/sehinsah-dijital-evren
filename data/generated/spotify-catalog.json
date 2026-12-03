@@ -2,8 +2,29 @@
   "schemaVersion": 4,
   "source": "spotify-api",
   "targetArtistId": "0FUsrstJwmg4WVHQMTYuUA",
-  "generatedAt": "2026-11-20T03:37:57.622Z",
+  "generatedAt": "2026-12-03T21:40:46.388Z",
   "releases": [
+    {
+      "id": "1JQ8vjtfRONy0mpgL5OeBn",
+      "spotifyId": "1JQ8vjtfRONy0mpgL5OeBn",
+      "objectType": "album",
+      "name": "İstemiyorum",
+      "albumType": "single",
+      "releaseDate": "2026-12-04",
+      "releaseYear": "2026",
+      "totalTracks": 1,
+      "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ba7bf1adac5f5b17f89eb953",
+      "spotifyUrl": "https://open.spotify.com/album/1JQ8vjtfRONy0mpgL5OeBn",
+      "uri": "spotify:album:1JQ8vjtfRONy0mpgL5OeBn",
+      "artists": [
+        {
+          "id": "0FUsrstJwmg4WVHQMTYuUA",
+          "name": "Şehinşah"
+        }
+      ],
+      "containsTargetArtist": true,
+      "verified": true
+    },
     {
       "id": "6pErpG2bT2aX1joUTCNJqC",
       "spotifyId": "6pErpG2bT2aX1joUTCNJqC",
@@ -1924,6 +1945,27 @@
   ],
   "singles": [
     {
+      "id": "1JQ8vjtfRONy0mpgL5OeBn",
+      "spotifyId": "1JQ8vjtfRONy0mpgL5OeBn",
+      "objectType": "album",
+      "name": "İstemiyorum",
+      "albumType": "single",
+      "releaseDate": "2026-12-04",
+      "releaseYear": "2026",
+      "totalTracks": 1,
+      "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ba7bf1adac5f5b17f89eb953",
+      "spotifyUrl": "https://open.spotify.com/album/1JQ8vjtfRONy0mpgL5OeBn",
+      "uri": "spotify:album:1JQ8vjtfRONy0mpgL5OeBn",
+      "artists": [
+        {
+          "id": "0FUsrstJwmg4WVHQMTYuUA",
+          "name": "Şehinşah"
+        }
+      ],
+      "containsTargetArtist": true,
+      "verified": true
+    },
+    {
       "id": "6pErpG2bT2aX1joUTCNJqC",
       "spotifyId": "6pErpG2bT2aX1joUTCNJqC",
       "objectType": "album",
@@ -3673,17 +3715,17 @@
   ],
   "tracks": [],
   "latestRelease": {
-    "id": "6pErpG2bT2aX1joUTCNJqC",
-    "spotifyId": "6pErpG2bT2aX1joUTCNJqC",
+    "id": "1JQ8vjtfRONy0mpgL5OeBn",
+    "spotifyId": "1JQ8vjtfRONy0mpgL5OeBn",
     "objectType": "album",
-    "name": "CENNETTEN GELEN",
+    "name": "İstemiyorum",
     "albumType": "single",
-    "releaseDate": "2026-11-20",
+    "releaseDate": "2026-12-04",
     "releaseYear": "2026",
     "totalTracks": 1,
-    "imageUrl": "https://i.scdn.co/image/ab67616d0000b27354584b6302fd7ae49977ebeb",
-    "spotifyUrl": "https://open.spotify.com/album/6pErpG2bT2aX1joUTCNJqC",
-    "uri": "spotify:album:6pErpG2bT2aX1joUTCNJqC",
+    "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ba7bf1adac5f5b17f89eb953",
+    "spotifyUrl": "https://open.spotify.com/album/1JQ8vjtfRONy0mpgL5OeBn",
+    "uri": "spotify:album:1JQ8vjtfRONy0mpgL5OeBn",
     "artists": [
       {
         "id": "0FUsrstJwmg4WVHQMTYuUA",
@@ -3694,10 +3736,10 @@
     "verified": true
   },
   "counts": {
-    "total": 87,
+    "total": 88,
     "albums": 4,
-    "singles": 83,
+    "singles": 84,
     "tracks": 0
   },
-  "updatedAt": "2026-11-20T03:37:57.622Z"
+  "updatedAt": "2026-12-03T21:40:46.388Z"
 }
