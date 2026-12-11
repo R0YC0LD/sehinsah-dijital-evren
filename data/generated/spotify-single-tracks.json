@@ -3,8 +3,27 @@
   "source": "spotify-api",
   "targetArtistId": "0FUsrstJwmg4WVHQMTYuUA",
   "allowCollaborations": false,
-  "generatedAt": "2026-12-03T21:40:46.388Z",
+  "generatedAt": "2026-12-11T03:45:53.411Z",
   "tracks": [
+    {
+      "id": "0omjOoAV3HkzbXwTvKme2J",
+      "spotifyId": "0omjOoAV3HkzbXwTvKme2J",
+      "uri": "spotify:track:0omjOoAV3HkzbXwTvKme2J",
+      "spotifyUrl": "https://open.spotify.com/track/0omjOoAV3HkzbXwTvKme2J",
+      "name": "Canım Anam",
+      "durationMs": 165016,
+      "albumId": "6FEmTRNVIMpLviin6cC2D6",
+      "albumName": "Canım Anam",
+      "artists": [
+        {
+          "id": "0FUsrstJwmg4WVHQMTYuUA",
+          "name": "Şehinşah"
+        }
+      ],
+      "targetArtistIsPrimary": true,
+      "containsTargetArtist": true,
+      "verified": true
+    },
     {
       "id": "4x11ZQVptirADDXK34R4Mq",
       "spotifyId": "4x11ZQVptirADDXK34R4Mq",
@@ -1607,6 +1626,6 @@
     }
   ],
   "counts": {
-    "total": 84
+    "total": 85
   }
 }

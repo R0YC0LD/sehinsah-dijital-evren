@@ -2,8 +2,29 @@
   "schemaVersion": 4,
   "source": "spotify-api",
   "targetArtistId": "0FUsrstJwmg4WVHQMTYuUA",
-  "generatedAt": "2026-12-03T21:40:46.388Z",
+  "generatedAt": "2026-12-11T03:45:53.411Z",
   "releases": [
+    {
+      "id": "6FEmTRNVIMpLviin6cC2D6",
+      "spotifyId": "6FEmTRNVIMpLviin6cC2D6",
+      "objectType": "album",
+      "name": "Canım Anam",
+      "albumType": "single",
+      "releaseDate": "2026-12-11",
+      "releaseYear": "2026",
+      "totalTracks": 1,
+      "imageUrl": "https://i.scdn.co/image/ab67616d0000b273d33e9b46ec93d77f78e802fa",
+      "spotifyUrl": "https://open.spotify.com/album/6FEmTRNVIMpLviin6cC2D6",
+      "uri": "spotify:album:6FEmTRNVIMpLviin6cC2D6",
+      "artists": [
+        {
+          "id": "0FUsrstJwmg4WVHQMTYuUA",
+          "name": "Şehinşah"
+        }
+      ],
+      "containsTargetArtist": true,
+      "verified": true
+    },
     {
       "id": "1JQ8vjtfRONy0mpgL5OeBn",
       "spotifyId": "1JQ8vjtfRONy0mpgL5OeBn",
@@ -1945,6 +1966,27 @@
   ],
   "singles": [
     {
+      "id": "6FEmTRNVIMpLviin6cC2D6",
+      "spotifyId": "6FEmTRNVIMpLviin6cC2D6",
+      "objectType": "album",
+      "name": "Canım Anam",
+      "albumType": "single",
+      "releaseDate": "2026-12-11",
+      "releaseYear": "2026",
+      "totalTracks": 1,
+      "imageUrl": "https://i.scdn.co/image/ab67616d0000b273d33e9b46ec93d77f78e802fa",
+      "spotifyUrl": "https://open.spotify.com/album/6FEmTRNVIMpLviin6cC2D6",
+      "uri": "spotify:album:6FEmTRNVIMpLviin6cC2D6",
+      "artists": [
+        {
+          "id": "0FUsrstJwmg4WVHQMTYuUA",
+          "name": "Şehinşah"
+        }
+      ],
+      "containsTargetArtist": true,
+      "verified": true
+    },
+    {
       "id": "1JQ8vjtfRONy0mpgL5OeBn",
       "spotifyId": "1JQ8vjtfRONy0mpgL5OeBn",
       "objectType": "album",
@@ -3715,17 +3757,17 @@
   ],
   "tracks": [],
   "latestRelease": {
-    "id": "1JQ8vjtfRONy0mpgL5OeBn",
-    "spotifyId": "1JQ8vjtfRONy0mpgL5OeBn",
+    "id": "6FEmTRNVIMpLviin6cC2D6",
+    "spotifyId": "6FEmTRNVIMpLviin6cC2D6",
     "objectType": "album",
-    "name": "İstemiyorum",
+    "name": "Canım Anam",
     "albumType": "single",
-    "releaseDate": "2026-12-04",
+    "releaseDate": "2026-12-11",
     "releaseYear": "2026",
     "totalTracks": 1,
-    "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ba7bf1adac5f5b17f89eb953",
-    "spotifyUrl": "https://open.spotify.com/album/1JQ8vjtfRONy0mpgL5OeBn",
-    "uri": "spotify:album:1JQ8vjtfRONy0mpgL5OeBn",
+    "imageUrl": "https://i.scdn.co/image/ab67616d0000b273d33e9b46ec93d77f78e802fa",
+    "spotifyUrl": "https://open.spotify.com/album/6FEmTRNVIMpLviin6cC2D6",
+    "uri": "spotify:album:6FEmTRNVIMpLviin6cC2D6",
     "artists": [
       {
         "id": "0FUsrstJwmg4WVHQMTYuUA",
@@ -3736,10 +3778,10 @@
     "verified": true
   },
   "counts": {
-    "total": 88,
+    "total": 89,
     "albums": 4,
-    "singles": 84,
+    "singles": 85,
     "tracks": 0
   },
-  "updatedAt": "2026-12-03T21:40:46.388Z"
+  "updatedAt": "2026-12-11T03:45:53.411Z"
 }

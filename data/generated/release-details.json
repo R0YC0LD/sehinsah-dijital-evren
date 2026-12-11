@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T21:40:47.396Z",
+  "generatedAt": "2026-12-11T03:45:54.416Z",
   "details": {
     "5yotNaBNQlkf5VoWQc4ZaT": {
       "tracks": [
@@ -3948,6 +3948,29 @@
         }
       ],
       "label": null,
+      "copyrights": [
+        "© 2026 Şehinşah Music",
+        "℗ 2026 Şehinşah Music"
+      ]
+    },
+    "6FEmTRNVIMpLviin6cC2D6": {
+      "tracks": [
+        {
+          "id": "0omjOoAV3HkzbXwTvKme2J",
+          "name": "Canım Anam",
+          "trackNumber": 1,
+          "durationMs": 165016,
+          "explicit": false,
+          "artists": [
+            {
+              "id": "0FUsrstJwmg4WVHQMTYuUA",
+              "name": "Şehinşah"
+            }
+          ],
+          "spotifyUrl": "https://open.spotify.com/track/0omjOoAV3HkzbXwTvKme2J"
+        }
+      ],
+      "label": "Şehinşah Music",
       "copyrights": [
         "© 2026 Şehinşah Music",
         "℗ 2026 Şehinşah Music"
