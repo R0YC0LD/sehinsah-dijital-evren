@@ -1,6 +1,6 @@
 {
   "channelId": "UC5kvrlBkq31r5e36YP9UO6g",
-  "updatedAt": "2026-12-11T03:45:55.215Z",
+  "updatedAt": "2026-12-13T18:43:39.671Z",
   "videos": [
     {
       "id": "5Q1BmNkFel8",
@@ -540,6 +540,12 @@
       "title": "Şehinşah | CANIM ANAM",
       "durationSec": 166,
       "published": "2026-12-10"
+    },
+    {
+      "id": "aJ6dj7w0THk",
+      "title": "İSTEMİYORUM | [BACKSTAGE]",
+      "durationSec": 401,
+      "published": "2026-12-13"
     }
   ]
 }
