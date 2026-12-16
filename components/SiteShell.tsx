@@ -17,6 +17,7 @@ import { ChaosProvider } from "@/components/providers/ChaosProvider";
 import { DeepEntropy } from "@/components/easteregg/DeepEntropyProvider";
 import { EntropyProvider } from "@/components/easteregg/EntropyProvider";
 import { SpotifyPlaybackProvider } from "@/components/providers/SpotifyPlaybackProvider";
+import { releaseSlug } from "@/lib/release/slug";
 import type { MusicCatalog } from "@/lib/spotify/types";
 import { useLenis } from "@/hooks/useLenis";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -26,7 +27,8 @@ type Props = {
   catalog: MusicCatalog;
 };
 
-function ShellInner({ children }: Omit<Props, "catalog">) {
+function ShellInner({ children, catalog }: Props) {
+  const release = catalog.latestRelease?.verified ? catalog.latestRelease : null;
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const { stopPreview } = useAudioPreviewContext();
@@ -40,6 +42,11 @@ function ShellInner({ children }: Omit<Props, "catalog">) {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         onStopAudio={stopPreview}
+        latest={
+          release?.imageUrl
+            ?{ name: release.name, imageUrl: release.imageUrl, href: `/muzik/${releaseSlug(release, catalog.releases)}` }
+            : null
+        }
       />
       <GlobalFallingLayer />
       <ScrollProgress />
@@ -52,14 +59,14 @@ function ShellInner({ children }: Omit<Props, "catalog">) {
   );
 }
 
-export function SiteShell({ children }: Props) {
+export function SiteShell({ children, catalog }: Props) {
   return (
     <ChaosProvider>
       <AudioPreviewProvider>
         <SpotifyPlaybackProvider>
           <EntropyProvider>
             <DeepEntropy>
-              <ShellInner>{children}</ShellInner>
+              <ShellInner catalog={catalog}>{children}</ShellInner>
             </DeepEntropy>
           </EntropyProvider>
         </SpotifyPlaybackProvider>

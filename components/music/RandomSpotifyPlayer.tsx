@@ -83,7 +83,7 @@ export function RandomSpotifyPlayer({ tracks, pageHrefs = {} }: Props) {
     useRandomSpotifyQueue(tracks);
 
   const [needsGesture, setNeedsGesture] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [, setPlaying] = useState(false);
   const [nowPlaying, setNowPlaying] = useState<VerifiedSingleTrack | null>(null);
   const [upcoming, setUpcoming] = useState<VerifiedSingleTrack | null>(null);
   const [failed, setFailed] = useState(false);
@@ -276,7 +276,7 @@ export function RandomSpotifyPlayer({ tracks, pageHrefs = {} }: Props) {
       if (destroyed || !hostRef.current || controllerRef.current) return;
       IFrameAPI.createController(
         hostRef.current,
-        { uri: startTrack.uri, width: "100%", height: 352 },
+        { uri: startTrack.uri, width: "100%", height: 152 },
         (controller) => {
           if (destroyed) {
             controller.destroy();
@@ -452,49 +452,21 @@ export function RandomSpotifyPlayer({ tracks, pageHrefs = {} }: Props) {
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
-        <div>
-          <h3 className={`display ${styles.title}`}>{siteConfig.music.popularTitle}</h3>
-          <p className={styles.sub}>
-            {nowPlaying ? (
-              <>
-                ŞİMDİ ÇALIYOR · {nowPlaying.name}
-                {upcoming ? ` · SIRADAKİ ${upcoming.name}` : ""}
-              </>
-            ) : (
-              siteConfig.music.popularSubtitle
-            )}
-          </p>
-        </div>
+        <h2 className={`display ${styles.title}`}>Karışık çal</h2>
+        <p className={styles.sub}>{upcoming ? `Sıradaki: ${upcoming.name}` : siteConfig.music.popularSubtitle}</p>
         <div className={styles.actions}>
           {needsGesture ? (
-            <button type="button" className={styles.control} onClick={startManually}>
-              MÜZİĞİ BAŞLAT
+            <button type="button" className="btn" onClick={startManually}>
+              BAŞLAT
             </button>
-          ) : (
-            <span className={`${styles.status} ${playing ? styles.statusLive : ""}`}>
-              {playing ? "ÇALIYOR" : "HAZIR"}
-            </span>
-          )}
-          <button type="button" className={styles.control} onClick={skipNext}>
-            SIRADAKİ
+          ) : null}
+          <button type="button" className="btn btn-line" onClick={skipNext}>
+            SONRAKİ
           </button>
           {nowPlaying && pageHrefs[nowPlaying.id] ? (
-            <Link
-              href={pageHrefs[nowPlaying.id]}
-              className={styles.open}
-              aria-label={`${nowPlaying.name} parça sayfasına git`}
-            >
-              PARÇA SAYFASI →
+            <Link href={pageHrefs[nowPlaying.id]} className={styles.open}>
+              Parça sayfası
             </Link>
-          ) : null}
-          {nowPlaying ? (
-            <ExternalLink
-              href={nowPlaying.spotifyUrl}
-              className={styles.open}
-              aria-label={`${nowPlaying.name} parçasını Spotify’da aç`}
-            >
-              {siteConfig.music.openCta}
-            </ExternalLink>
           ) : null}
         </div>
       </div>

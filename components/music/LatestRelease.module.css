@@ -2,6 +2,9 @@
 .box {
   display: grid;
   gap: 0.75rem;
+}
+
+.box {
   max-width: 420px;
 }
 
@@ -81,4 +84,23 @@
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   width: fit-content;
+}
+
+.info {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  align-content: end;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .coverLink {
+    width: 100%;
+  }
 }

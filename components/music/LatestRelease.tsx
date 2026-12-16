@@ -11,9 +11,10 @@ type Props = {
   release: SpotifyRelease | null;
   /** Slug çakışmalarını çözmek için tüm sürümler. */
   all?: SpotifyRelease[];
+  children?: React.ReactNode;
 };
 
-export function LatestRelease({ release, all = [] }: Props) {
+export function LatestRelease({ release, all = [], children }: Props) {
   if (!release || !release.verified) {
     return (
       <div className={`panel ${styles.box}`}>
@@ -73,23 +74,26 @@ export function LatestRelease({ release, all = [] }: Props) {
         <div className={styles.coverLink}>{cover}</div>
       )}
 
-      <h2 className={`display ${styles.name}`}>{release.name}</h2>
-      <p className={styles.meta}>
-        {release.releaseYear} · {typeLabel}
-        {release.totalTracks ? ` · ${release.totalTracks} parça` : ""}
-      </p>
-      {safe ? (
-        <div className={styles.links}>
-          <Link href={`/muzik/${releaseSlug(release, all)}`} className={styles.page}>
-            DİNLE VE İZLE
-          </Link>
-          <ExternalLink href={release.spotifyUrl} className={styles.cta}>
-            SPOTIFY’DA AÇ
-          </ExternalLink>
-        </div>
-      ) : (
-        <p className={styles.empty}>BAĞLANTI DOĞRULANAMADI</p>
-      )}
+      <div className={styles.info}>
+        <h2 className={`display ${styles.name}`} data-split>{release.name}</h2>
+        <p className={styles.meta}>
+          {release.releaseYear} · {typeLabel}
+          {release.totalTracks ? ` · ${release.totalTracks} parça` : ""}
+        </p>
+        {safe ? (
+          <div className={styles.links}>
+            <Link href={`/muzik/${releaseSlug(release, all)}`} className={styles.page}>
+              DİNLE VE İZLE
+            </Link>
+            <ExternalLink href={release.spotifyUrl} className={styles.cta}>
+              SPOTIFY’DA AÇ
+            </ExternalLink>
+          </div>
+        ) : (
+          <p className={styles.empty}>BAĞLANTI DOĞRULANAMADI</p>
+        )}
+        {children}
+      </div>
     </article>
   );
 }

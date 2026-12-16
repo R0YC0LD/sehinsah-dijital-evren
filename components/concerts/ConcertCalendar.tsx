@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConcertAgenda } from "@/components/concerts/ConcertAgenda";
 import { ConcertFeatured } from "@/components/concerts/ConcertFeatured";
 import { ConcertList, type RailConcert } from "@/components/concerts/ConcertList";
 import styles from "@/components/concerts/ConcertSection.module.css";
-import Link from "next/link";
 import { NotifyButton } from "@/components/notify/NotifyButton";
 import { isUpcoming } from "@/lib/concerts";
 
@@ -28,15 +28,15 @@ export function ConcertCalendar({ concerts, allEventsUrl, title, variant }: Prop
   }, []);
 
   const visible = now === null ? concerts : concerts.filter((c) => isUpcoming(c, now));
-  if (!visible.length && variant === "next") return null;
+  if (variant === "next") return visible.length ? <ConcertAgenda concerts={visible} /> : null;
 
   const [next, ...rest] = visible;
 
   return (
-    <section id="takvim" className={`section-shell ${styles.section} ${variant === "page" ? styles.page : ""}`} aria-label="Konser takvimi">
+    <section id="takvim" className={`section-shell ${styles.section} ${styles.page}`} aria-label="Konser takvimi">
 
       <div className={`section-content ${styles.content}`}>
-        {variant === "page" ? <h1 className="sr-only">{title}</h1> : null}
+        <h1 className="sr-only">{title}</h1>
 
         {next ? (
           <ConcertFeatured key={next.id} concert={next} />
@@ -44,16 +44,8 @@ export function ConcertCalendar({ concerts, allEventsUrl, title, variant }: Prop
           <p className={styles.empty}>Şu an açıklanmış konser yok. Yeni tarih eklendiğinde burada görünür.</p>
         )}
 
-        {variant === "next" ? (
-          <Link href="/konserler" className={`editorial-link ${styles.allLink}`}>
-            DİĞER TARİHLER
-          </Link>
-        ) : (
-          <>
-            <NotifyButton className={`editorial-link ${styles.allLink}`} label="YENİ KONSER OLUNCA HABER VER" />
-            {rest.length ? <ConcertList concerts={rest} allEventsUrl={allEventsUrl} /> : null}
-          </>
-        )}
+        <NotifyButton className={`editorial-link ${styles.allLink}`} label="YENİ KONSER OLUNCA HABER VER" />
+        {rest.length ? <ConcertList concerts={rest} allEventsUrl={allEventsUrl} /> : null}
       </div>
     </section>
   );

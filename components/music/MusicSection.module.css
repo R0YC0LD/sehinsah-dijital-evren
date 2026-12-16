@@ -2,33 +2,15 @@
   padding: calc(var(--header-h) + 32px) var(--gutter) 96px;
 }
 
-.topGrid {
-  display: grid;
-  gap: 56px;
-  margin-bottom: 72px;
-}
-
 .lead {
   position: relative;
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  justify-items: start;
+  margin-bottom: 56px;
 }
 
-.lead > article {
-  width: min(100%, 520px);
-}
-
-@media (min-width: 1000px) {
-  .topGrid {
-    grid-template-columns: minmax(300px, 0.9fr) 1.1fr;
-    gap: 72px;
-  }
-}
-
-.topGrid > * {
-  min-width: 0;
+.player {
+  margin-bottom: 72px;
+  padding-block: 32px;
+  border-block: 1px solid var(--line);
 }
 
 .featured {

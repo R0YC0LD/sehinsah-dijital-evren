@@ -13,8 +13,9 @@ export default async function HomePage() {
     <SiteShell catalog={catalog}>
       <main id="main" className="main">
         <HeroSection />
-        <LatestStrip catalog={catalog} />
-        <ConcertSection variant="next" />
+        <LatestStrip catalog={catalog}>
+          <ConcertSection variant="next" />
+        </LatestStrip>
         <InstagramSection />
       </main>
       <BioTeaser />

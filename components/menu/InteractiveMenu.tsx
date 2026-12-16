@@ -7,6 +7,7 @@ import { EntropyBrain } from "@/components/easteregg/EntropyBrain";
 import { EntropyMenuProgress } from "@/components/easteregg/EntropyMenuProgress";
 import { PlatformLinks } from "@/components/platforms/PlatformLinks";
 import { ChaosToggle } from "@/components/ui/ChaosToggle";
+import { CoverImage } from "@/components/ui/CoverImage";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { InstallButton, NotifyButton } from "@/components/notify/NotifyButton";
 import { siteConfig } from "@/data/site";
@@ -16,9 +17,10 @@ type Props = {
   open: boolean;
   onClose: () => void;
   onStopAudio?: () => void;
+  latest?: { name: string; imageUrl: string; href: string } | null;
 };
 
-export function InteractiveMenu({ open, onClose, onStopAudio }: Props) {
+export function InteractiveMenu({ open, onClose, onStopAudio, latest }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,6 +95,16 @@ export function InteractiveMenu({ open, onClose, onStopAudio }: Props) {
           ))}
         </ul>
       </nav>
+
+      {latest ? (
+        <Link href={latest.href} className={styles.latest} onClick={onClose}>
+          <span className={styles.art}>
+            <CoverImage src={latest.imageUrl} alt="" size="lg" sizes="40vw" />
+          </span>
+          <span>Son yayın</span>
+          <strong className="display">{latest.name}</strong>
+        </Link>
+      ) : null}
 
       <div className={styles.footer}>
         <PlatformLinks variant="all" placement="menu" />

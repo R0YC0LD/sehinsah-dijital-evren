@@ -2,9 +2,9 @@
   position: fixed;
   inset: 0;
   z-index: 70;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: calc(var(--header-h) + 16px) var(--gutter) calc(32px + var(--safe-bottom));
@@ -28,12 +28,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .nav li {
   overflow: hidden;
-  border-top: 1px solid var(--line);
 }
 
 .nav li:nth-child(2) .link {
@@ -106,4 +104,59 @@
 
 .adminLink {
   font-size: 0.875rem;
+}
+
+.latest {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .menu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    column-gap: 72px;
+  }
+
+  .nav {
+    align-self: center;
+  }
+
+  .link {
+    font-size: min(8vw, 11svh);
+  }
+
+  .latest {
+    display: grid;
+    gap: 4px;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 52svh);
+    color: var(--text-muted);
+  }
+
+  .art {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    margin-bottom: 8px;
+  }
+
+  .latest strong {
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .latest:hover strong {
+    color: var(--accent);
+  }
+
+  .footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
 }

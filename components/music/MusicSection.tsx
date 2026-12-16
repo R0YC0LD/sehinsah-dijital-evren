@@ -24,13 +24,15 @@ export function MusicSection({ catalog }: Props) {
       <div className={`section-content ${styles.content}`}>
         <h1 className="sr-only">{siteConfig.music.title}</h1>
 
-        <div className={styles.topGrid}>
-          <div className={styles.lead}>
-            <LatestRelease release={latest} all={catalog.releases} />
+        <div className={styles.lead}>
+          <LatestRelease release={latest} all={catalog.releases}>
             <PlatformLinks variant="listen" placement="music" />
             <NotifyButton className="editorial-link" label="YENİ PARÇA OLUNCA HABER VER" />
-            <EntropyBrain id="music-heading-edge" />
-          </div>
+          </LatestRelease>
+          <EntropyBrain id="music-heading-edge" />
+        </div>
+
+        <div className={styles.player}>
           <SpotifyArtistEmbed tracks={catalog.verifiedSingleTracks || []} pageHrefs={trackPageHrefs(catalog)} />
         </div>
 

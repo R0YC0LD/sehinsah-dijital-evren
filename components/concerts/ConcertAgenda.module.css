@@ -1,0 +1,71 @@
+.agenda {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5rem);
+}
+
+.agenda ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.agenda li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.date {
+  display: grid;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.date span {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.place {
+  display: grid;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.place strong {
+  font-family: var(--font-cond);
+  font-size: 1.5rem;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.ticket {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  border: 1px solid var(--line);
+  transition: background-color 220ms var(--ease), color 220ms var(--ease);
+}
+
+.ticket:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
