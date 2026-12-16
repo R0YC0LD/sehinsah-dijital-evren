@@ -45,7 +45,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem 0.9rem;
-  animation: reveal 0.4s var(--ease);
 }
 
 .updated {
@@ -71,17 +70,6 @@
 .fallbackCta {
   color: var(--accent-text);
   width: fit-content;
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (min-width: 700px) {

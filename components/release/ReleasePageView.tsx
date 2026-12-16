@@ -155,7 +155,7 @@ export function ReleasePageView({ data }: { data: ReleasePageData }) {
                       href={`/muzik/${releaseSlug(r, catalog.releases)}`}
                       className={styles.card}
                     >
-                      <div className={styles.cover} data-clip>
+                      <div className={styles.cover}>
                         <CoverImage src={r.imageUrl} alt={`${r.name} albüm kapağı`} size="md" sizes="(max-width: 699px) 45vw, 200px" />
                       </div>
                       <p className={styles.cardName}>{r.name}</p>

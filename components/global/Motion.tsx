@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 // Sayfa geçişinde perde kalkana kadar başlıklar bekler.
 const CURTAIN_DELAY = 0.55;
 
-/** Kelimeler yükselir: başlık harfleri alttan gelir, kapaklar açılır, fotoğraflar kayar. */
+/** Kelimeler yükselir: başlık harfleri alttan gelir. */
 export function Motion() {
   const pathname = usePathname();
   const firstPath = useRef(pathname);
@@ -41,35 +41,6 @@ export function Motion() {
             scrollTrigger: { trigger: el, start: "top 92%", once: true },
           });
           cleanups.push(() => split.revert());
-        });
-
-        const covers = gsap.utils.toArray<HTMLElement>("[data-clip]");
-        gsap.set(covers, { clipPath: "inset(100% 0 0 0)" });
-        ScrollTrigger.batch(covers, {
-          start: "top 92%",
-          once: true,
-          onEnter: (els) =>
-            gsap.to(els, {
-              clipPath: "inset(0% 0 0 0)",
-              duration: 1.1,
-              delay,
-              ease: "expo.inOut",
-              stagger: 0.09,
-              clearProps: "clipPath",
-            }),
-        });
-
-        gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
-          const amount = Number(el.dataset.speed);
-          gsap.fromTo(
-            el,
-            { yPercent: amount },
-            {
-              yPercent: -amount,
-              ease: "none",
-              scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
         });
 
         if (window.matchMedia("(pointer: fine)").matches) {

@@ -28,7 +28,7 @@ export function AlbumCard({ album, href, onOpen }: Props) {
 
   const body = (
     <>
-      <div className={styles.cover} data-clip>
+      <div className={styles.cover}>
         {album.imageUrl ? (
           <CoverImage
             src={album.imageUrl}

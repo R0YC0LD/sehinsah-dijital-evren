@@ -17,6 +17,6 @@ Yazı: Anton yalnızca isim ve sayfa başlıklarında (en çok 6rem, ana sayfada
 
 Aralık 8px katları. Kenar boşluğu 16 / 32 / 56px.
 
-Hareket: 220ms etkileşim, yaklaşık 1,2s sayfa perdesi, expo.out. Kelimeler yükselir (başlık harfleri alttan gelir), beden düşer (figür). Perde: isim harfleri yükselip çıkar, yeşil bant yukarı toplanır. Kapaklar ve fotoğraf alttan açılır, düğmeler imlece hafif yaklaşır, başlık çubuğu aşağı kaydırırken saklanır. Paragraflara kayma animasyonu yok. prefers-reduced-motion hepsini kapatır.
+Hareket: 220ms etkileşim, yaklaşık 1,2s sayfa perdesi, expo.out. Kelimeler yükselir (başlık harfleri alttan gelir), beden düşer (figür). Perde: isim harfleri yükselip çıkar, yeşil bant yukarı toplanır. Görseller animasyonsuz, doğrudan görünür; düğmeler imlece hafif yaklaşır, başlık çubuğu aşağı kaydırırken saklanır. Paragraflara kayma animasyonu yok. prefers-reduced-motion hepsini kapatır.
 
 Sayfalar: ana sayfa (isim, son yayın, albümler, sıradaki konser, Instagram), /muzik, /konserler, /magaza, /hakkinda.

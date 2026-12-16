@@ -40,7 +40,6 @@ export function InstagramSection() {
           target="_blank"
           rel="noopener noreferrer"
           className={styles.photo}
-          data-clip
           aria-label="Şehinşah Instagram profiline git (yeni sekme)"
         >
           <MediaImage

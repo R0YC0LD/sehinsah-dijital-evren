@@ -448,8 +448,7 @@
   }
 }
 
-/* Giriş hareketi: sahne ve bilgi sütunu sırayla yükselerek belirir */
-.media,
+/* Giriş hareketi: bilgi sütunu sırayla yükselerek belirir */
 .info > * {
   animation: riseIn 0.7s var(--ease) both;
 }

@@ -22,7 +22,7 @@ export function LatestStrip({ catalog, children }: Props) {
         <div className={styles.front}>
           {latest ? (
             <div className={styles.latest}>
-              <Link href={href(latest)} data-cover data-clip className={styles.cover} aria-label={`${latest.name} sayfası`}>
+              <Link href={href(latest)} data-cover className={styles.cover} aria-label={`${latest.name} sayfası`}>
                 <CoverImage src={latest.imageUrl} alt={`${latest.name} kapağı`} size="lg" sizes="(max-width: 899px) 90vw, 50vw" />
               </Link>
               <div className={styles.info}>
@@ -48,7 +48,7 @@ export function LatestStrip({ catalog, children }: Props) {
               {albums.map((album) => (
                 <li key={album.id}>
                   <Link href={href(album)} data-cover>
-                    <span className={styles.art} data-clip>
+                    <span className={styles.art}>
                       <CoverImage src={album.imageUrl} alt={`${album.name} kapağı`} size="md" sizes="(max-width: 899px) 60vw, 20vw" />
                     </span>
                     <span className={styles.albumName}>{album.name}</span>
