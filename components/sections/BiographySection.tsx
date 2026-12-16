@@ -55,23 +55,12 @@ export function BiographySection() {
 
   return (
     <section className={`section-shell ${styles.section}`} aria-label="Hakkında">
-      <div className={`section-backdrop ${styles.backdrop}`} aria-hidden="true">
-        <span className={`display ${styles.ghost}`}>HAKKINDA</span>
-      </div>
 
-      <div ref={rootRef} className={`section-content content-medium ${styles.content}`}>
-        <Link href="/" className={`editorial-link ${styles.back}`}>
-          ← ANA SAYFAYA DÖN
-        </Link>
-
-        <p className={`meta-label ${styles.reveal}`} data-reveal>
-          HAKKINDA
-        </p>
-        <h1 className={`display ${styles.title} ${styles.reveal}`} data-reveal>
+      <div ref={rootRef} className={`section-content ${styles.content}`}>        <h1 className={`display ${styles.title} ${styles.reveal}`} data-reveal>
           ŞEHİNŞAH KİMDİR?
         </h1>
         <p className={`${styles.lede} ${styles.reveal}`} data-reveal>
-          Gerçek adıyla Ufuk Yıkılmaz — Türk rap sahnesinin karanlık, sözü güçlü
+          Gerçek adıyla Ufuk Yıkılmaz. Türk rap sahnesinin karanlık, sözü güçlü
           isimlerinden biri.
         </p>
 
@@ -123,7 +112,7 @@ export function BiographySection() {
 
         <p className={`${styles.footNote} ${styles.reveal}`} data-reveal>
           Güncel diskografinin tamamı için{" "}
-          <Link href="/#muzik" className="editorial-link">
+          <Link href="/muzik" className="editorial-link">
             müzik sayfasına
           </Link>
           , koleksiyon parçaları için{" "}

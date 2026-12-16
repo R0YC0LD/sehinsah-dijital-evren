@@ -113,14 +113,11 @@ export function ReleasePageView({ data }: { data: ReleasePageData }) {
       />
       <main id="main" className="main">
         <section className={`section-shell ${styles.section}`} aria-label={activeTrack?.name ?? release.name}>
-          <div className={`section-backdrop ${styles.backdrop}`} aria-hidden="true">
-            <span className={`display ${styles.ghost}`}>{release.releaseYear}</span>
-          </div>
 
-          <div className={`section-content content-wide ${styles.content}`}>
+          <div className={`section-content ${styles.content}`}>
             <div className={styles.crumbs}>
-              <Link href="/#muzik" className={`editorial-link ${styles.back}`}>
-                ← MÜZİĞE DÖN
+              <Link href="/muzik" className={`editorial-link ${styles.back}`}>
+                TÜM YAYINLAR
               </Link>
               {activeTrack ? (
                 <Link href={`/muzik/${canonicalSlug}`} className={`editorial-link ${styles.back}`}>
@@ -158,7 +155,7 @@ export function ReleasePageView({ data }: { data: ReleasePageData }) {
                       href={`/muzik/${releaseSlug(r, catalog.releases)}`}
                       className={styles.card}
                     >
-                      <div className={styles.cover}>
+                      <div className={styles.cover} data-clip>
                         <CoverImage src={r.imageUrl} alt={`${r.name} albüm kapağı`} size="md" sizes="(max-width: 699px) 45vw, 200px" />
                       </div>
                       <p className={styles.cardName}>{r.name}</p>

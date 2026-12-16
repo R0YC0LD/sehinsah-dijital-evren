@@ -5,15 +5,6 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(33, 255, 120, 0.08),
-      transparent 42%
-    ),
-    rgba(3, 3, 3, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   opacity: 1;
   transition:
     opacity 340ms ease,
@@ -23,20 +14,14 @@
 
 .gateClosing {
   opacity: 0;
-  backdrop-filter: blur(0);
-  -webkit-backdrop-filter: blur(0);
   pointer-events: none;
 }
 
 .panel {
   width: min(90vw, 560px);
   padding: clamp(24px, 4vw, 42px);
-  border: 1px solid var(--sehinsah-green-line);
-  background: rgba(6, 6, 6, 0.78);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.02),
-    0 22px 70px rgba(0, 0, 0, 0.62),
-    0 0 34px var(--sehinsah-green-glow);
+  border: 1px solid var(--accent-text);
+  background: var(--bg);
   transform: scale(1);
   transition: transform 340ms ease;
 }
@@ -58,7 +43,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .copy {
@@ -80,15 +65,14 @@
   min-height: 48px;
   min-width: 44px;
   padding: 12px 22px;
-  border: 1px solid rgba(122, 255, 174, 0.74);
-  background: var(--sehinsah-green);
+  border: 1px solid var(--accent-text);
+  background: var(--accent);
   color: #051009;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 0 18px var(--sehinsah-green-glow);
   transition:
     transform 160ms ease,
     box-shadow 160ms ease,
@@ -97,11 +81,10 @@
 
 .startButton:hover:not(:disabled) {
   transform: translateY(-1px) scale(1.015);
-  box-shadow: 0 0 22px rgba(49, 247, 125, 0.22);
 }
 
 .startButton:focus-visible {
-  outline: 2px solid var(--sehinsah-green);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
 }
 
@@ -127,7 +110,7 @@
 }
 
 .silent:focus-visible {
-  outline: 1px solid var(--sehinsah-green-line);
+  outline: 1px solid var(--accent-text);
   outline-offset: 2px;
 }
 

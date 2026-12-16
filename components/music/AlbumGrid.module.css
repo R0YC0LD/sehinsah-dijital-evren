@@ -20,9 +20,8 @@
 }
 
 .yearActive {
-  color: var(--sehinsah-green);
-  border-bottom-color: var(--sehinsah-green-line);
-  text-shadow: 0 0 16px rgba(49, 247, 125, 0.12);
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-text);
 }
 
 .toolbar {
@@ -70,7 +69,7 @@
 }
 
 .fallbackCta {
-  color: var(--spotify);
+  color: var(--accent-text);
   width: fit-content;
 }
 
@@ -95,4 +94,31 @@
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.grid {
+  display: block;
+  border-top: 1px solid var(--line);
+}
+
+.search {
+  width: min(100%, 420px);
+  min-height: 48px;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.search:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.none {
+  padding: 24px 0;
+  color: var(--text-muted);
 }

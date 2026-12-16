@@ -14,9 +14,9 @@
   justify-content: center;
   gap: 0.45rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 8px;
-  background: rgba(10, 10, 10, 0.5);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  border-radius: 0;
+  background: var(--panel);
   color: var(--text-muted);
   touch-action: manipulation;
   transition:
@@ -41,15 +41,14 @@
 .link:hover,
 .link:focus-visible {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: color-mix(in srgb, var(--text) 28%, transparent);
   transform: translateY(-1px);
 }
 
 .link[data-platform="spotify"]:hover,
 .link[data-platform="spotify"]:focus-visible {
-  color: var(--sehinsah-green);
-  border-color: var(--sehinsah-green-line);
-  box-shadow: 0 0 18px var(--sehinsah-green-glow);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 
 .link[data-platform="youtube"]:hover,
@@ -65,7 +64,6 @@
 .link[data-platform="tiktok"]:hover,
 .link[data-platform="tiktok"]:focus-visible {
   color: #69c9d0;
-  text-shadow: 1px 0 0 rgba(238, 29, 82, 0.35);
 }
 
 .link[data-platform="instagram"]:hover,

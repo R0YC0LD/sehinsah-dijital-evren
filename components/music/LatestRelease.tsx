@@ -13,14 +13,6 @@ type Props = {
   all?: SpotifyRelease[];
 };
 
-function isRecent(date: string) {
-  if (!date) return false;
-  const t = Date.parse(date);
-  if (!Number.isFinite(t)) return false;
-  const days = (Date.now() - t) / (1000 * 60 * 60 * 24);
-  return days >= 0 && days <= 45;
-}
-
 export function LatestRelease({ release, all = [] }: Props) {
   if (!release || !release.verified) {
     return (
@@ -58,7 +50,8 @@ export function LatestRelease({ release, all = [] }: Props) {
           priority
           fit="contain"
           className={styles.cover}
-        />      ) : (
+        />
+      ) : (
         <div className={`display ${styles.fallback}`}>{release.name}</div>
       )}
     </>
@@ -66,11 +59,6 @@ export function LatestRelease({ release, all = [] }: Props) {
 
   return (
     <article className={styles.card}>
-      <div className={styles.head}>
-        <p className="meta-label">{siteConfig.music.latestTitle}</p>
-        {isRecent(release.releaseDate) ? <span className={styles.badge}>YENİ</span> : null}
-      </div>
-
       {safe ? (
         <a
           href={release.spotifyUrl}
@@ -85,7 +73,7 @@ export function LatestRelease({ release, all = [] }: Props) {
         <div className={styles.coverLink}>{cover}</div>
       )}
 
-      <h3 className={styles.name}>{release.name}</h3>
+      <h2 className={`display ${styles.name}`}>{release.name}</h2>
       <p className={styles.meta}>
         {release.releaseYear} · {typeLabel}
         {release.totalTracks ? ` · ${release.totalTracks} parça` : ""}
@@ -93,10 +81,10 @@ export function LatestRelease({ release, all = [] }: Props) {
       {safe ? (
         <div className={styles.links}>
           <Link href={`/muzik/${releaseSlug(release, all)}`} className={styles.page}>
-            PARÇA SAYFASI →
+            DİNLE VE İZLE
           </Link>
           <ExternalLink href={release.spotifyUrl} className={styles.cta}>
-            {siteConfig.music.listenLabel}
+            SPOTIFY’DA AÇ
           </ExternalLink>
         </div>
       ) : (

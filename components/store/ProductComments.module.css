@@ -20,7 +20,7 @@
 .textarea {
   width: 100%;
   padding: 0.7rem 0.85rem;
-  background: rgba(8, 8, 8, 0.5);
+  background: var(--panel);
   border: 1px solid var(--line);
   color: var(--text);
   font-family: var(--font-body);
@@ -31,16 +31,16 @@
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: var(--sehinsah-green-line);
+  border-color: var(--accent-text);
 }
 
 .submit {
   justify-self: start;
   min-height: 44px;
   padding: 0 1.5rem;
-  border: 1px solid var(--sehinsah-green-line);
+  border: 1px solid var(--accent-text);
   background: transparent;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -48,7 +48,7 @@
 }
 
 .submit:hover:not(:disabled) {
-  background: var(--sehinsah-green);
+  background: var(--accent);
   color: #051009;
 }
 

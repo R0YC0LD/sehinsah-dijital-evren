@@ -13,7 +13,7 @@
   right: 2%;
   top: 14%;
   font-size: clamp(4rem, 14vw, 10rem);
-  color: rgba(238, 233, 223, 0.04);
+  color: color-mix(in srgb, var(--text) 4%, transparent);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -68,7 +68,7 @@
   position: relative;
   aspect-ratio: 1;
   border: 1px solid transparent;
-  background: rgba(8, 8, 8, 0.5);
+  background: var(--panel);
   overflow: hidden;
   transition: border-color 0.25s ease;
 }
@@ -92,4 +92,14 @@
   .section {
     padding: var(--mobile-section-y) var(--mobile-page-x) 3rem;
   }
+}
+
+.section {
+  padding: calc(var(--header-h) + 32px) var(--gutter) 96px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
 }

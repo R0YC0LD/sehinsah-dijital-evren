@@ -141,7 +141,7 @@ export function ReleaseExperience({
 
   return (
     <div className={styles.grid}>
-      <div className={styles.media}>
+      <div className={styles.media} data-cover-target>
         <DeepEntropyBrain releaseId={release.id} placement="stage" />
         <DeepEntropyBrain releaseId={release.id} placement="tracks" />
         <div ref={stageRef} className={styles.screen}>
@@ -217,7 +217,7 @@ export function ReleaseExperience({
             target="_blank"
             rel="noopener noreferrer"
           >
-            YOUTUBE’DA İZLE ↗
+            YOUTUBE’DA İZLE
           </a>
         ) : null}
 
@@ -255,7 +255,7 @@ export function ReleaseExperience({
         <p className="meta-label">
           {release.dateLabel} · {release.typeLabel}
         </p>
-        <h1 className={`display ${styles.title}`}>{heading}</h1>
+        <h1 className={`display ${styles.title}`} data-split>{heading}</h1>
         <p className={styles.artists}>
           {activeTrack && tracks.length > 1 ? <span className={styles.fromRelease}>{release.name} · </span> : null}
           {artistLine}
@@ -263,28 +263,28 @@ export function ReleaseExperience({
 
         <dl className={styles.facts}>
           <div>
-            <dt>ÇIKIŞ TARİHİ</dt>
+            <dt>Çıkış tarihi</dt>
             <dd>{release.dateLabel}</dd>
           </div>
           <div>
-            <dt>TÜR</dt>
+            <dt>Tür</dt>
             <dd>{release.typeLabel}</dd>
           </div>
           {tracks.length > 1 ? (
             <div>
-              <dt>PARÇA</dt>
+              <dt>Parça</dt>
               <dd>{tracks.length}</dd>
             </div>
           ) : null}
           {totalDurationLabel ? (
             <div>
-              <dt>SÜRE</dt>
+              <dt>Süre</dt>
               <dd>{activeTrack && tracks.length > 1 ? activeTrack.durationLabel : totalDurationLabel}</dd>
             </div>
           ) : null}
           {label ? (
             <div>
-              <dt>ETİKET</dt>
+              <dt>Etiket</dt>
               <dd>{label}</dd>
             </div>
           ) : null}
@@ -297,7 +297,7 @@ export function ReleaseExperience({
             rel="noopener noreferrer"
             className={styles.primary}
           >
-            SPOTIFY’DA DİNLE ↗
+            SPOTIFY’DA DİNLE
           </a>
           <ReleaseActions
             id={release.id}

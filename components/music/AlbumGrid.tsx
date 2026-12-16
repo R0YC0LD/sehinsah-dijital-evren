@@ -21,6 +21,7 @@ export function AlbumGrid({ catalog }: Props) {
   const [filter, setFilter] = useState<AlbumFilter>("all");
   const [year, setYear] = useState<string>("all");
   const [visible, setVisible] = useState(PAGE);
+  const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const years = useMemo(() => {
@@ -43,8 +44,10 @@ export function AlbumGrid({ catalog }: Props) {
           ? catalog.singles
           : catalog.releases;
     if (year !== "all") list = list.filter((r) => r.releaseYear === year);
+    const needle = query.trim().toLocaleLowerCase("tr");
+    if (needle) list = list.filter((r) => r.name.toLocaleLowerCase("tr").includes(needle));
     return list.filter((r) => r.verified);
-  }, [catalog, filter, year]);
+  }, [catalog, filter, year, query]);
 
   if (!catalog.releases.length) {
     return (
@@ -92,6 +95,18 @@ export function AlbumGrid({ catalog }: Props) {
         </div>
       ) : null}
 
+      <input
+        type="search"
+        className={styles.search}
+        placeholder="Albüm veya şarkı ara"
+        aria-label="Diskografide ara"
+        value={query}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setVisible(PAGE);
+        }}
+      />
+
       <div className={styles.toolbar}>
         <AlbumFilters
           value={filter}
@@ -110,6 +125,8 @@ export function AlbumGrid({ catalog }: Props) {
           </button>
         ) : null}
       </div>
+
+      {items.length ? null : <p className={styles.none}>Bu aramaya uyan yayın yok.</p>}
 
       <div key={`${filter}-${year}`} className={styles.grid}>
         {shown.map((album) => (

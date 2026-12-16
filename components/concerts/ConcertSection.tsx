@@ -1,5 +1,5 @@
 import { ConcertCalendar } from "@/components/concerts/ConcertCalendar";
-import type { RailConcert } from "@/components/concerts/ConcertRail";
+import type { RailConcert } from "@/components/concerts/ConcertList";
 import { siteConfig } from "@/data/site";
 import { splitLineup, upcomingConcerts } from "@/lib/concerts";
 import { getConcerts } from "@/lib/concerts/source";
@@ -20,10 +20,9 @@ function trParts(iso: string) {
   };
 }
 
-/** Yaklaşan konser yoksa hiçbir şey çizmez (boş bölüm yok). */
-export async function ConcertSection() {
+export async function ConcertSection({ variant = "page" }: { variant?: "page" | "next" }) {
   const upcoming = upcomingConcerts(await getConcerts(), Date.now());
-  if (!upcoming.length) return null;
+  if (!upcoming.length && variant === "next") return null;
 
   const railItems: RailConcert[] = upcoming.map((c) => {
     const start = trParts(c.startsAt);
@@ -79,10 +78,9 @@ export async function ConcertSection() {
       />
       <ConcertCalendar
         concerts={railItems}
+        variant={variant}
         allEventsUrl={siteConfig.tickets.url}
-        meta={siteConfig.calendar.meta}
         title={siteConfig.calendar.title}
-        subtitle={siteConfig.calendar.subtitle}
       />
     </>
   );

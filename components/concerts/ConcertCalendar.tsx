@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { ConcertFeatured } from "@/components/concerts/ConcertFeatured";
-import { ConcertRail, type RailConcert } from "@/components/concerts/ConcertRail";
+import { ConcertList, type RailConcert } from "@/components/concerts/ConcertList";
 import styles from "@/components/concerts/ConcertSection.module.css";
+import Link from "next/link";
 import { NotifyButton } from "@/components/notify/NotifyButton";
 import { isUpcoming } from "@/lib/concerts";
 
 type Props = {
   concerts: RailConcert[];
   allEventsUrl: string;
-  meta: string;
   title: string;
-  subtitle: string;
+  variant: "page" | "next";
 };
 
 /**
@@ -20,7 +20,7 @@ type Props = {
  * tarihi geçen bir konser kalırsa gizlenir (sıradaki konser otomatik bir sonrakine geçer);
  * hiç konser kalmazsa bölümün tamamı kaybolur (boş/eski veri göstermez).
  */
-export function ConcertCalendar({ concerts, allEventsUrl, meta, title, subtitle }: Props) {
+export function ConcertCalendar({ concerts, allEventsUrl, title, variant }: Props) {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -28,34 +28,32 @@ export function ConcertCalendar({ concerts, allEventsUrl, meta, title, subtitle 
   }, []);
 
   const visible = now === null ? concerts : concerts.filter((c) => isUpcoming(c, now));
-  if (!visible.length) return null;
+  if (!visible.length && variant === "next") return null;
 
   const [next, ...rest] = visible;
 
   return (
-    <section id="takvim" className={`section-shell ${styles.section}`} aria-label="Konser takvimi">
-      <div className={`section-backdrop ${styles.backdrop}`} aria-hidden="true">
-        <span className={`display ${styles.ghost}`}>TAKVİM</span>
-      </div>
+    <section id="takvim" className={`section-shell ${styles.section} ${variant === "page" ? styles.page : ""}`} aria-label="Konser takvimi">
 
       <div className={`section-content ${styles.content}`}>
-        <div className={styles.header}>
-          <div className={styles.headerText}>
-            <p className="meta-label">{meta}</p>
-            <h2 className={`display ${styles.title}`}>{title}</h2>
-            <p className={styles.subtitle}>{subtitle}</p>
-          </div>
-          <div className={styles.headerLinks}>
-            <NotifyButton className={`editorial-link ${styles.all}`} label="YENİ KONSER OLUNCA HABER VER" />
-            <a href={allEventsUrl} target="_blank" rel="noopener noreferrer" className={`editorial-link ${styles.all}`}>
-              TÜM ETKİNLİKLER ↗
-            </a>
-          </div>
-        </div>
+        {variant === "page" ? <h1 className="sr-only">{title}</h1> : null}
 
-        <ConcertFeatured key={next.id} concert={next} />
+        {next ? (
+          <ConcertFeatured key={next.id} concert={next} />
+        ) : (
+          <p className={styles.empty}>Şu an açıklanmış konser yok. Yeni tarih eklendiğinde burada görünür.</p>
+        )}
 
-        {rest.length ? <ConcertRail concerts={rest} allEventsUrl={allEventsUrl} /> : null}
+        {variant === "next" ? (
+          <Link href="/konserler" className={`editorial-link ${styles.allLink}`}>
+            DİĞER TARİHLER
+          </Link>
+        ) : (
+          <>
+            <NotifyButton className={`editorial-link ${styles.allLink}`} label="YENİ KONSER OLUNCA HABER VER" />
+            {rest.length ? <ConcertList concerts={rest} allEventsUrl={allEventsUrl} /> : null}
+          </>
+        )}
       </div>
     </section>
   );

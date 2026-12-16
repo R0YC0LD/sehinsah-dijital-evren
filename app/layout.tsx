@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Space_Grotesk } from "next/font/google";
+import { Anton, Barlow, Barlow_Condensed } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ConcertsProvider } from "@/components/concerts/ConcertsProvider";
 import { NotifyProvider } from "@/components/notify/NotifyProvider";
 import { PwaProvider } from "@/components/pwa/PwaProvider";
+import { CoverMorph } from "@/components/transition/CoverMorph";
+import { Motion } from "@/components/global/Motion";
 import { PageFadeIn } from "@/components/transition/PageFadeIn";
 import { PageTransitionOverlay } from "@/components/transition/PageTransitionOverlay";
 import { siteConfig } from "@/data/site";
@@ -13,15 +15,22 @@ import "./globals.css";
 
 const anton = Anton({
   weight: "400",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-anton",
   display: "swap",
 });
 
-const space = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-space",
+const barlow = Barlow({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
@@ -77,7 +86,7 @@ const musicGroupJsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#09100c",
   width: "device-width",
   initialScale: 1,
 };
@@ -87,7 +96,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const concerts = await getConcerts();
   return (
-    <html lang="tr" className={`${anton.variable} ${space.variable}`}>
+    <html lang="tr" className={`${anton.variable} ${barlow.variable} ${barlowCondensed.variable}`}>
       <head>
         {/* Spotify iframe API + embed: bağlantıyı önceden kur (müzik başlatma kapısı hızlanır). */}
         <link rel="preconnect" href="https://open.spotify.com" crossOrigin="" />
@@ -106,6 +115,8 @@ export default async function RootLayout({
           </NotifyProvider>
         </PwaProvider>
         <PageTransitionOverlay />
+        <CoverMorph />
+        <Motion />
         <Analytics />
       </body>
     </html>

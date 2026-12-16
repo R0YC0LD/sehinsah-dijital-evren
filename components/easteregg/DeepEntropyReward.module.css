@@ -6,7 +6,6 @@
   place-items: center;
   padding: clamp(0.85rem, 4vw, 2rem);
   background: rgba(3, 3, 3, 0.86);
-  backdrop-filter: blur(14px);
   animation: fade 0.3s var(--ease);
 }
 
@@ -39,11 +38,7 @@
   overflow-y: auto;
   padding: clamp(1.5rem, 4vw, 2.25rem);
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(49, 247, 125, 0.18), transparent 60%),
-    rgba(5, 8, 5, 0.97);
-  border: 1px solid var(--sehinsah-green-line);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(49, 247, 125, 0.1);
+  border: 1px solid var(--accent-text);
   animation: rise 0.4s var(--ease);
 }
 
@@ -56,25 +51,24 @@
   display: grid;
   place-items: center;
   color: var(--text);
-  background: rgba(8, 8, 8, 0.7);
+  background: var(--bg);
   border: 1px solid var(--line);
 }
 
 .close:hover,
 .close:focus-visible {
-  color: var(--sehinsah-green);
-  border-color: var(--sehinsah-green-line);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 
 .brain {
-  filter: drop-shadow(0 0 22px rgba(49, 247, 125, 0.45));
   animation: float 4.5s ease-in-out infinite;
 }
 
 .title {
   font-size: clamp(2.2rem, 8vw, 3.2rem);
   line-height: 1;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .lead {
@@ -99,7 +93,7 @@
   justify-items: center;
   gap: 0.4rem;
   padding: 0.7rem;
-  background: rgba(8, 8, 8, 0.6);
+  background: var(--panel);
   border: 1px solid var(--line);
   transition: border-color 0.25s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
 }
@@ -114,9 +108,8 @@
 
 .card:hover,
 .card:focus-visible {
-  border-color: var(--sehinsah-green-line);
+  border-color: var(--accent-text);
   transform: translateY(-3px);
-  box-shadow: 0 0 26px rgba(49, 247, 125, 0.15);
 }
 
 .cardLabel {
@@ -127,7 +120,7 @@
 .cardSub {
   font-size: 0.6rem;
   letter-spacing: 0.12em;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .fine {

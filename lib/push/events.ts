@@ -95,7 +95,7 @@ async function detectConcerts(now: number): Promise<{ events: QueuedEvent[]; ini
     payload: {
       title: "Yeni konser",
       body: `${c.title} — ${formatReleaseDate(c.startsAt.slice(0, 10))}, ${c.city} · ${c.venue}`,
-      url: "/#takvim",
+      url: "/konserler",
       tag: `concert-${c.id}`,
     },
   }));
@@ -177,7 +177,7 @@ export async function runNotify(options: { force?: boolean } = {}): Promise<Noti
           await sendToTopic(topic, {
             title: topic === "releases" ? "Yeni yayınlar" : "Yeni konserler",
             body: `${items.length} yeni gelişme var. Detaylar sitede.`,
-            url: topic === "releases" ? "/#muzik" : "/#takvim",
+            url: topic === "releases" ? "/muzik" : "/konserler",
             tag: `${topic}-summary`,
           }),
         );

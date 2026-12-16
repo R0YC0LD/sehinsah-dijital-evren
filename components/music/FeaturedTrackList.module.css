@@ -23,8 +23,8 @@
 }
 
 .enable {
-  color: var(--spotify);
-  border-bottom: 1px solid rgba(30, 215, 96, 0.4);
+  color: var(--accent-text);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   padding-bottom: 0.15rem;
 }
 

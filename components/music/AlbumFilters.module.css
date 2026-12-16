@@ -13,7 +13,6 @@
 }
 
 .active {
-  color: var(--sehinsah-green);
-  border-bottom-color: var(--sehinsah-green-line);
-  text-shadow: 0 0 16px rgba(49, 247, 125, 0.12);
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-text);
 }

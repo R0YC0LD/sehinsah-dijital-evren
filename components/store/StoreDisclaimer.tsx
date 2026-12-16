@@ -60,7 +60,6 @@ export function StoreDisclaimer() {
       aria-describedby={descId}
     >
       <div className={styles.panel}>
-        <p className={styles.eyebrow}>UYARI</p>
         <h2 id={titleId} className={`display ${styles.title}`}>
           TASLAK MAĞAZA
         </h2>

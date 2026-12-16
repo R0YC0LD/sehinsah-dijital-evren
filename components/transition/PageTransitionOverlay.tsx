@@ -2,89 +2,53 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { gsap } from "gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { PAGE_REVEAL_EVENT } from "@/lib/transitionEvents";
+import { siteConfig } from "@/data/site";
+import { MORPH_CLASS, PAGE_REVEAL_EVENT } from "@/lib/transitionEvents";
 import styles from "./PageTransitionOverlay.module.css";
-
-const IMAGE_SRC = "/media/transition-loader.webp";
-const HOLD_MS = 300;
-const FADE_MS = 750;
-const START_DELAY_MS = 30;
-
-type Phase = "idle" | "active" | "reveal";
 
 export function PageTransitionOverlay() {
   const pathname = usePathname();
   const prevPathname = useRef(pathname);
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [percent, setPercent] = useState(0);
-  const timers = useRef<number[]>([]);
+  const [active, setActive] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   useLayoutEffect(() => {
     if (prevPathname.current === pathname) return;
     prevPathname.current = pathname;
+    if (reduced || document.documentElement.classList.contains(MORPH_CLASS)) return;
 
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
-
-    if (reduced) {
-      setPhase("idle");
-      return;
-    }
-
-    setPercent(0);
-    setPhase("active");
-
-    const step = (current: number) => {
-      const jump = 2 + Math.random() * 15;
-      const next = Math.min(100, current + jump);
-      setPercent(next);
-
-      if (next >= 100) {
-        timers.current.push(
-          window.setTimeout(() => {
-            setPhase("reveal");
-            window.dispatchEvent(new Event(PAGE_REVEAL_EVENT));
-          }, HOLD_MS),
-          window.setTimeout(() => setPhase("idle"), HOLD_MS + FADE_MS),
-        );
-        return;
-      }
-
-      const delay = 45 + Math.random() * 150;
-      timers.current.push(window.setTimeout(() => step(next), delay));
-    };
-
-    timers.current.push(window.setTimeout(() => step(0), START_DELAY_MS));
+    setActive(true);
   }, [pathname, reduced]);
 
-  useLayoutEffect(
-    () => () => {
-      timers.current.forEach((t) => window.clearTimeout(t));
-    },
-    [],
-  );
+  // Harfler yükselip çıkar, ardından yeşil bant yukarı toplanır.
+  useLayoutEffect(() => {
+    if (!active || !root.current) return;
+    const context = gsap.context(() => {
+      gsap
+        .timeline({ onComplete: () => setActive(false) })
+        .from("[data-letter]", { yPercent: 115, duration: 0.45, stagger: 0.03, ease: "expo.out" })
+        .to("[data-letter]", { yPercent: -125, duration: 0.3, stagger: 0.02, ease: "expo.in" }, "+=0.05")
+        .call(() => void window.dispatchEvent(new Event(PAGE_REVEAL_EVENT)))
+        .to("[data-band]", { scaleY: 0, duration: 0.6, ease: "expo.inOut" }, "-=0.1");
+    }, root.current);
+    return () => context.revert();
+  }, [active, pathname]);
 
-  if (phase === "idle") return null;
+  if (!active) return null;
 
   return (
-    <div
-      className={`${styles.overlay} ${phase === "reveal" ? styles.revealing : ""}`}
-      aria-hidden="true"
-    >
-      <div className={styles.imageWrap}>
-        <img src={IMAGE_SRC} alt="" className={styles.imageBase} />
-        <img
-          src={IMAGE_SRC}
-          alt=""
-          className={styles.imageColor}
-          style={{ clipPath: `inset(${100 - percent}% 0 0 0)` }}
-        />
-      </div>
-      <div className={styles.bar}>
-        <div className={styles.barFill} style={{ width: `${percent}%` }} />
-      </div>
+    <div ref={root} className={styles.curtain} aria-hidden="true">
+      <div className={styles.band} data-band />
+      <span className={`display ${styles.word}`}>
+        {Array.from(siteConfig.displayName).map((letter, index) => (
+          <span key={index} data-letter>
+            {letter}
+          </span>
+        ))}
+      </span>
     </div>
   );
 }

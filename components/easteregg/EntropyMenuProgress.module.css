@@ -9,7 +9,7 @@
 }
 
 .label {
-  color: rgba(49, 247, 125, 0.78);
+  color: var(--accent-text);
 }
 
 .replay {

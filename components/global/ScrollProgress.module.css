@@ -10,7 +10,7 @@
 .track {
   width: 1px;
   height: 100px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
   overflow: hidden;
 }
 
@@ -19,8 +19,7 @@
   height: 100%;
   transform: scaleY(0);
   transform-origin: top;
-  background: var(--sehinsah-green);
-  box-shadow: 0 0 12px var(--sehinsah-green-glow);
+  background: var(--accent);
 }
 
 @media (max-width: 899px) {

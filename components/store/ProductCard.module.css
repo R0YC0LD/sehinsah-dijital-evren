@@ -18,7 +18,7 @@
 .cover {
   position: relative;
   aspect-ratio: 1;
-  background: rgba(8, 8, 8, 0.5);
+  background: var(--panel);
   border: 1px solid transparent;
   transition: border-color 0.25s ease;
   overflow: hidden;
@@ -47,7 +47,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   color: var(--text-muted);
-  background: rgba(3, 3, 3, 0.78);
+  background: var(--bg);
   border: 1px solid var(--line);
 }
 
@@ -62,7 +62,7 @@
 }
 
 .link:hover .name {
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .meta {

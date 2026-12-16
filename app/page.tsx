@@ -1,10 +1,9 @@
 import { SiteShell } from "@/components/SiteShell";
 import { BioTeaser } from "@/components/home/BioTeaser";
 import { HeroSection } from "@/components/hero/HeroSection";
-import { MusicSection } from "@/components/music/MusicSection";
+import { LatestStrip } from "@/components/home/LatestStrip";
 import { ConcertSection } from "@/components/concerts/ConcertSection";
 import { InstagramSection } from "@/components/sections/InstagramSection";
-import { FinalSection } from "@/components/sections/FinalSection";
 import { getMusicCatalog } from "@/lib/spotify/catalog-service";
 
 export default async function HomePage() {
@@ -14,10 +13,9 @@ export default async function HomePage() {
     <SiteShell catalog={catalog}>
       <main id="main" className="main">
         <HeroSection />
-        <MusicSection catalog={catalog} />
-        <ConcertSection />
+        <LatestStrip catalog={catalog} />
+        <ConcertSection variant="next" />
         <InstagramSection />
-        <FinalSection />
       </main>
       <BioTeaser />
     </SiteShell>

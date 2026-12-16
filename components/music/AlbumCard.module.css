@@ -1,44 +1,32 @@
 .card {
   display: grid;
-  gap: 0.45rem;
+  gap: 0 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .link {
   display: grid;
-  gap: 0.65rem;
-  width: 100%;
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.3s var(--ease);
-}
-
-.link:hover {
-  transform: translateY(-4px);
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas:
+    "cover name"
+    "cover meta";
+  align-items: center;
+  column-gap: 16px;
 }
 
 .cover {
+  grid-area: cover;
   position: relative;
   aspect-ratio: 1;
-  background: rgba(8, 8, 8, 0.5);
-  border: 1px solid transparent;
-  transition: border-color 0.25s ease;
+  background: var(--panel);
   overflow: hidden;
-}
-
-.link:hover .cover {
-  border-color: var(--line);
 }
 
 .image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .placeholder {
@@ -47,56 +35,58 @@
   display: grid;
   place-items: center;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-align: center;
-  padding: 0.75rem;
 }
 
 .name {
-  font-size: 0.9rem;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: color 0.25s ease;
+  grid-area: name;
+  align-self: end;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  transition: color 220ms var(--ease);
 }
 
 .link:hover .name {
-  color: var(--spotify);
+  color: var(--accent-text);
 }
 
 .meta {
+  grid-area: meta;
+  align-self: start;
   display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 0.72rem;
+  gap: 12px;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .arrow {
-  transition: transform 0.25s ease;
-}
-
-.link:hover .arrow {
-  transform: translate(2px, -2px);
-  color: var(--spotify);
+  display: none;
 }
 
 .unverified {
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  text-align: right;
-  max-width: 9rem;
+  font-size: 0.75rem;
 }
 
-@media (max-width: 899px) {
-  .name {
-    font-size: 0.84rem;
+.card > :last-child:not(.link):not(.meta) {
+  margin: 8px 0 0 88px;
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 
-  .meta {
-    font-size: 0.68rem;
+  .card > :last-child:not(.link):not(.meta) {
+    margin: 0;
   }
 }

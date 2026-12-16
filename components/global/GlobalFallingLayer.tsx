@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { assetPath } from "@/lib/paths/assetPath";
 import { siteConfig } from "@/data/site";
 import { useCharacterAudioPulse } from "@/hooks/useCharacterAudioPulse";
@@ -40,6 +41,9 @@ export function GlobalFallingLayer() {
   const shadowRef = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const src = assetPath(siteConfig.media.falling);
+  // Ana sayfada ilk ekranda görünür; diğer sayfalarda ekranın üstünden gelir.
+  const onHome = usePathname() === "/";
+  const startAt = onHome ? 0.04 : -0.64;
 
   useCharacterAudioPulse(audioReactiveRef);
 
@@ -63,10 +67,16 @@ export function GlobalFallingLayer() {
     const readTarget = () => clamp(window.scrollY / maxScroll, 0, 1);
 
     const apply = () => {
-      const y = lerp(-0.64 * viewport, 1.24 * viewport, smooth);
+      const y = lerp(startAt * viewport, 1.24 * viewport, smooth);
       const rotation = BASE_ROTATION - sway * 1.5;
-      const scale = lerp(1, 0.95, smooth);
-      character.style.transform = `translate3d(-50%, ${y.toFixed(2)}px, 0) rotate(${rotation.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+      const scale = lerp(1, isMobile() ? 0.7 : 0.66, Math.min(1, smooth * 5));
+      // Ana sayfada ortadan düşmeye başlar, metinlerin üstünü açmak için sağa süzülür.
+      const driftTo = isMobile() ? 0 : 0.27;
+      const drift = window.innerWidth * driftTo * (onHome ? Math.min(1, smooth * 7) : 1);
+      // Liste sayfalarında ve telefonda ilk ekrandan sonra solar; yazılar okunur kalır.
+      const faded = onHome ? (isMobile() ? Math.min(1, smooth * 8) : 0) : 1;
+      character.style.opacity = lerp(1, 0.35, faded).toFixed(3);
+      character.style.transform = `translate3d(calc(-50% + ${drift.toFixed(1)}px), ${y.toFixed(2)}px, 0) rotate(${rotation.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
 
       // Hızla büyüyen yumuşak gölge: yalnızca konum/ölçek/opaklık (blur sabit).
       const speed = Math.abs(sway);
@@ -131,7 +141,7 @@ export function GlobalFallingLayer() {
       window.removeEventListener("load", onResize);
       window.removeEventListener("sehinsah:loading-complete", onResize);
     };
-  }, [reduced]);
+  }, [reduced, startAt, onHome]);
 
   return (
     <div ref={rootRef} className={styles.layer} aria-hidden="true">
@@ -148,6 +158,7 @@ export function GlobalFallingLayer() {
             className={styles.image}
             src={src}
             alt=""
+            data-fall-image
             width={1000}
             height={1000}
             draggable={false}

@@ -27,7 +27,7 @@ export function ProductCard({ product, onOpen }: Props) {
           onOpen();
         }}
       >
-        <div className={styles.cover}>
+        <div className={styles.cover} data-clip>
           {product.images[0] ? (
             <ProductRevealImage src={product.images[0]} alt={product.name} />
           ) : (

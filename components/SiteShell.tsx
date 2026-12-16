@@ -4,8 +4,9 @@ import { useState } from "react";
 import { MusicStartGate } from "@/components/audio/MusicStartGate";
 import { ChaosAudio } from "@/components/global/ChaosAudio";
 import { ChaosGlitch } from "@/components/global/ChaosGlitch";
-import { GlobalFallingLayer } from "@/components/global/GlobalFallingLayer";
 import { ScrollProgress } from "@/components/global/ScrollProgress";
+import { GlobalFallingLayer } from "@/components/global/GlobalFallingLayer";
+import { FinalSection } from "@/components/sections/FinalSection";
 import { Header } from "@/components/layout/Header";
 import { InteractiveMenu } from "@/components/menu/InteractiveMenu";
 import {
@@ -25,7 +26,7 @@ type Props = {
   catalog: MusicCatalog;
 };
 
-function ShellInner({ children, catalog }: Props) {
+function ShellInner({ children }: Omit<Props, "catalog">) {
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const { stopPreview } = useAudioPreviewContext();
@@ -33,14 +34,11 @@ function ShellInner({ children, catalog }: Props) {
 
   return (
     <>
-      <div className="page-background" aria-hidden="true" />
-      <div className="site-grain" aria-hidden="true" />
       <div className="chaos-red-wash" aria-hidden="true" />
       <Header menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((v) => !v)} />
       <InteractiveMenu
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        catalog={catalog}
         onStopAudio={stopPreview}
       />
       <GlobalFallingLayer />
@@ -48,19 +46,20 @@ function ShellInner({ children, catalog }: Props) {
       <ChaosAudio />
       <ChaosGlitch />
       {children}
+      <FinalSection />
       <MusicStartGate />
     </>
   );
 }
 
-export function SiteShell({ children, catalog }: Props) {
+export function SiteShell({ children }: Props) {
   return (
     <ChaosProvider>
       <AudioPreviewProvider>
         <SpotifyPlaybackProvider>
           <EntropyProvider>
             <DeepEntropy>
-              <ShellInner catalog={catalog}>{children}</ShellInner>
+              <ShellInner>{children}</ShellInner>
             </DeepEntropy>
           </EntropyProvider>
         </SpotifyPlaybackProvider>

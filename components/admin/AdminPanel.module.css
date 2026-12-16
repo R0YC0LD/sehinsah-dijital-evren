@@ -12,7 +12,7 @@
 
 .input {
   padding: 0.75rem 0.9rem;
-  background: rgba(8, 8, 8, 0.5);
+  background: var(--panel);
   border: 1px solid var(--line);
   color: var(--text);
   font-family: var(--font-body);
@@ -21,13 +21,13 @@
 
 .input:focus {
   outline: none;
-  border-color: var(--sehinsah-green-line);
+  border-color: var(--accent-text);
 }
 
 .submit {
   min-height: 46px;
-  border: 1px solid rgba(122, 255, 174, 0.74);
-  background: var(--sehinsah-green);
+  border: 1px solid var(--accent-text);
+  background: var(--accent);
   color: #051009;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -90,7 +90,7 @@
 .comment {
   padding: 1rem 1.1rem;
   border: 1px solid var(--line);
-  background: rgba(8, 8, 8, 0.4);
+  background: var(--panel);
   display: grid;
   gap: 0.35rem;
 }
@@ -105,7 +105,7 @@
 }
 
 .commentProduct {
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
   text-transform: uppercase;
 }
 
@@ -163,7 +163,7 @@
 .totalValue {
   display: block;
   font-size: 2rem;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .totalLabel {

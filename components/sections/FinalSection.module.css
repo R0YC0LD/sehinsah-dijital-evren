@@ -1,7 +1,3 @@
 .section {
   position: relative;
 }
-
-.backdrop {
-  background: linear-gradient(180deg, rgba(5, 5, 5, 0.05), rgba(5, 5, 5, 0.55));
-}

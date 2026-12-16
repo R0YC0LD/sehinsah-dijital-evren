@@ -1,18 +1,19 @@
 .page {
   min-height: 100svh;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  text-align: center;
-  padding: 2rem;
+  align-content: end;
+  justify-items: start;
+  gap: 16px;
+  padding: var(--gutter) var(--gutter) 64px;
 }
 
 .code {
-  letter-spacing: 0.3em;
-  color: var(--danger);
+  font-family: var(--font-display);
+  font-size: min(38vw, 18rem);
+  line-height: 1;
+  color: var(--accent);
 }
 
 .title {
-  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  font-size: clamp(2.4rem, 8vw, 5rem);
 }

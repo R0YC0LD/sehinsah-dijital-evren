@@ -37,7 +37,7 @@
 
 .mainImage {
   aspect-ratio: 1;
-  background: rgba(8, 8, 8, 0.5);
+  background: var(--panel);
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -81,7 +81,7 @@
 
 .thumbActive {
   opacity: 1;
-  border-color: var(--sehinsah-green-line);
+  border-color: var(--accent-text);
 }
 
 .info {
@@ -97,7 +97,7 @@
 
 .price {
   font-size: 1.3rem;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .description {
@@ -141,8 +141,8 @@
 
 .sizeActive {
   color: #051009;
-  background: var(--sehinsah-green);
-  border-color: rgba(122, 255, 174, 0.74);
+  background: var(--accent);
+  border-color: var(--accent-text);
 }
 
 .outOfStock {
@@ -156,4 +156,14 @@
   .section {
     padding: var(--mobile-section-y) var(--mobile-page-x) 3rem;
   }
+}
+
+.section {
+  padding: calc(var(--header-h) + 32px) var(--gutter) 96px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
 }

@@ -11,7 +11,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   color: var(--text-muted);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
   padding: 0.35rem 0.55rem;
 }
 
@@ -25,5 +25,5 @@
 .note {
   font-size: 0.62rem;
   letter-spacing: 0.1em;
-  color: var(--spotify);
+  color: var(--accent-text);
 }

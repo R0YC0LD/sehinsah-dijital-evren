@@ -3,72 +3,41 @@
   inset: 0;
   z-index: 1100;
   display: grid;
-  place-items: center;
+  place-items: end center;
   padding: 24px;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(255, 40, 40, 0.1), transparent 42%),
-    rgba(3, 3, 3, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgb(4 8 6 / 0.82);
 }
 
 .panel {
-  width: min(90vw, 520px);
-  padding: clamp(24px, 4vw, 42px);
-  border: 1px solid rgba(255, 70, 70, 0.4);
-  background: rgba(10, 4, 4, 0.86);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.02),
-    0 22px 70px rgba(0, 0, 0, 0.62),
-    0 0 34px rgba(255, 40, 40, 0.16);
-}
-
-.eyebrow {
-  margin: 0 0 10px;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #ff4d4d;
+  width: min(100%, 560px);
+  padding: 32px;
+  border: 1px solid var(--line);
+  background: var(--panel);
 }
 
 .title {
-  margin: 0 0 18px;
-  font-size: clamp(1.8rem, 6vw, 2.8rem);
-  color: var(--text);
+  margin: 0 0 12px;
+  font-size: 2rem;
 }
 
 .copy {
-  margin: 0 0 28px;
-  max-width: 42ch;
+  margin: 0 0 24px;
+  max-width: 46ch;
   color: var(--text-muted);
-  font-size: 0.98rem;
-  line-height: 1.5;
 }
 
 .confirm {
   min-height: 48px;
-  min-width: 44px;
-  padding: 12px 26px;
-  border: 1px solid rgba(255, 120, 120, 0.7);
-  background: #991919;
-  color: #fff0f0;
-  font-size: 0.78rem;
+  padding: 0 28px;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-cond);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 0 18px rgba(255, 40, 40, 0.18);
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
+  letter-spacing: 0.09em;
 }
 
-.confirm:hover {
-  transform: translateY(-1px) scale(1.015);
-  box-shadow: 0 0 22px rgba(255, 40, 40, 0.28);
-}
-
-.confirm:focus-visible {
-  outline: 2px solid #ff4d4d;
-  outline-offset: 3px;
+@media (min-width: 700px) {
+  .overlay {
+    place-items: center;
+  }
 }

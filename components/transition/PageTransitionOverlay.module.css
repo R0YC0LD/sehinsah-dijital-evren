@@ -1,55 +1,28 @@
-.overlay {
+.curtain {
   position: fixed;
   inset: 0;
   z-index: 300;
   display: grid;
   place-items: center;
-  gap: 1.4rem;
-  background: #030303;
-  opacity: 1;
   pointer-events: none;
-  transition: opacity 0.5s var(--ease, ease);
 }
 
-.revealing {
-  opacity: 0;
-}
-
-.imageWrap {
-  position: relative;
-  width: min(30vw, 168px);
-}
-
-.imageBase,
-.imageColor {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.imageBase {
-  filter: grayscale(1) brightness(0.3) contrast(0.95);
-  opacity: 0.6;
-}
-
-.imageColor {
+.band {
   position: absolute;
   inset: 0;
-  clip-path: inset(100% 0 0 0);
-  filter: drop-shadow(0 0 22px var(--sehinsah-green-glow));
-  transition: clip-path 0.16s ease-out;
+  background: var(--accent);
+  transform-origin: top;
 }
 
-.bar {
-  width: min(30vw, 168px);
-  height: 2px;
+.word {
+  position: relative;
   overflow: hidden;
-  background: rgba(238, 233, 223, 0.1);
+  padding: 0.12em 0.04em;
+  font-size: clamp(3.5rem, 17vw, 15rem);
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.barFill {
-  width: 0%;
-  height: 100%;
-  background: var(--sehinsah-green);
-  transition: width 0.16s ease-out;
+.word span {
+  display: inline-block;
 }

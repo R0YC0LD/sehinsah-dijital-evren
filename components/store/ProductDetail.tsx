@@ -20,11 +20,10 @@ export function ProductDetail({ product }: Props) {
 
   return (
     <section className={`section-shell ${styles.section}`} aria-label={product.name}>
-      <div className={`section-backdrop ${styles.backdrop}`} aria-hidden="true" />
 
-      <div className={`section-content content-wide ${styles.content}`}>
+      <div className={`section-content ${styles.content}`}>
         <Link href="/magaza" className={`editorial-link ${styles.back}`}>
-          ← MAĞAZAYA DÖN
+          TÜM ÜRÜNLER
         </Link>
 
         <div className={styles.layout}>
@@ -63,7 +62,7 @@ export function ProductDetail({ product }: Props) {
 
           <div className={styles.info}>
             <p className="meta-label">{product.category}</p>
-            <h1 className={`display ${styles.name}`}>{product.name}</h1>
+            <h1 className={`display ${styles.name}`} data-split>{product.name}</h1>
             <p className={styles.price}>{formatPrice(product.price)}</p>
             <p className={styles.description}>{product.description}</p>
 

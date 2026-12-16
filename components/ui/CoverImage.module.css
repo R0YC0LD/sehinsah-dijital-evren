@@ -3,13 +3,10 @@
   inset: 0;
   display: block;
   overflow: hidden;
-  background: rgba(8, 10, 8, 0.6);
+  background: var(--panel);
 }
 
 .empty {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(49, 247, 125, 0.08), transparent 60%),
-    rgba(8, 10, 8, 0.8);
 }
 
 .img {
@@ -33,7 +30,7 @@
 .skeleton {
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0) 70%);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--text) 3%, transparent) 30%, color-mix(in srgb, var(--text) 6%, transparent) 50%, color-mix(in srgb, var(--text) 3%, transparent) 70%);
   background-size: 220% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }

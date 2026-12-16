@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { RailConcert } from "@/components/concerts/ConcertRail";
+import type { RailConcert } from "@/components/concerts/ConcertList";
 import { downloadIcs, googleCalendarUrl, mapsUrl } from "@/lib/calendar-links";
 import { daysUntil } from "@/lib/concerts";
 import { trackConcert } from "@/lib/concerts/track";
@@ -40,119 +40,67 @@ export function ConcertFeatured({ concert }: Props) {
   const diff = now === null ? null : new Date(concert.startsAt).getTime() - now;
   const started = diff !== null && diff <= 0;
   const parts = diff !== null && diff > 0 ? split(diff) : null;
-  const names = concert.lineup;
   // Saat açıklanmadıysa saniye saymak yanıltır: yalnızca gün gösterilir.
   const daysLeft = concert.timeTba && now !== null ? daysUntil(concert.startsAt, now) : null;
 
   const share = async () => {
     trackConcert(concert.id, "share");
-    const result = await shareOrCopy(`${window.location.origin}/#takvim`, concert.title);
+    const result = await shareOrCopy(`${window.location.origin}/konserler`, concert.title);
     if (result === "copied") {
-      setNote("BAĞLANTI KOPYALANDI");
+      setNote("Bağlantı kopyalandı");
       window.setTimeout(() => setNote(""), 1800);
     }
   };
 
+  const remaining = concert.timeTba
+    ? daysLeft === null
+      ? ""
+      : daysLeft <= 0
+        ? "Bugün"
+        : `${daysLeft} gün kaldı`
+    : started
+      ? "Konser başladı"
+      : parts
+        ? `${parts.days ? `${parts.days} gün ` : ""}${pad(parts.hours)}:${pad(parts.minutes)}:${pad(parts.seconds)} kaldı`
+        : "";
+
   return (
     <article className={styles.panel} aria-label={`Sıradaki konser: ${concert.title}`}>
-      <div className={styles.date}>
-        <span className={styles.upNext}>
-          <span className={styles.dot} aria-hidden="true" />
-          SIRADAKİ KONSER
+      <p className={styles.date}>
+        <span className={`display ${styles.day}`} data-split>{concert.day}</span>
+        <span>
+          {concert.month} {concert.year}, {concert.weekday}
         </span>
-        <span className={`display ${styles.day}`}>{concert.day}</span>
-        <span className={styles.month}>
-          {concert.month} {concert.year}
-        </span>
-        <span className={styles.weekday}>{concert.weekday}</span>
-      </div>
+      </p>
 
       <div className={styles.main}>
-        <div className={styles.badges}>
-          {concert.soldOut ? (
-            <span className={styles.soldOut}>TÜKENDİ</span>
-          ) : concert.ticketUrl ? (
-            <span className={styles.onSale}>BİLETLER SATIŞTA</span>
+        <h2 className={`display ${styles.city}`} data-split>{concert.city}</h2>
+        <p className={styles.venue}>{concert.venue}</p>
+        {concert.lineup.length > 1 ? <p className={styles.venue}>{concert.lineup.join(" · ")}</p> : null}
+        <p className={styles.facts}>
+          {[concert.time, concert.doors && `Kapı ${concert.doors}`, concert.ageLimit, concert.soldOut && "Tükendi"]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        <p className={styles.remaining} role="timer">
+          {remaining}
+        </p>
+
+        <div className={styles.actions}>
+          {concert.ticketUrl ? (
+            <a
+              href={concert.ticketUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+              onClick={() => trackConcert(concert.id, "ticket")}
+              onAuxClick={() => trackConcert(concert.id, "ticket")}
+            >
+              {concert.soldOut ? "BUBİLET’TE GÖR" : "BİLET AL"}
+            </a>
           ) : (
-            <span className={styles.badge}>BİLET BİLGİSİ YAKINDA</span>
+            <span className={styles.facts}>Bilet bilgisi yakında</span>
           )}
-          {concert.ageLimit ? <span className={styles.badge}>{concert.ageLimit}</span> : null}
-        </div>
-
-        {names.length ? (
-          <h3 className={styles.lineup}>
-            {names.map((name) => (
-              <span key={name} className={`display ${styles.name}`}>
-                {name}
-              </span>
-            ))}
-          </h3>
-        ) : (
-          <h3 className={`display ${styles.title}`}>{concert.title}</h3>
-        )}
-
-        <dl className={styles.facts}>
-          <div>
-            <dt>YER</dt>
-            <dd>
-              {concert.venue}
-              <span className={styles.sub}>{concert.city}</span>
-            </dd>
-          </div>
-          <div>
-            <dt>SAAT</dt>
-            <dd>
-              {concert.time}
-              {concert.doors ? <span className={styles.sub}>Kapı {concert.doors}</span> : null}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className={styles.side}>
-        <div className={styles.count} role="timer" aria-label="Konsere kalan süre">
-          {concert.timeTba ? (
-            <p className={`display ${styles.started}`}>
-              {daysLeft === null ? "--" : daysLeft <= 0 ? "BUGÜN" : daysLeft === 1 ? "YARIN" : `${daysLeft} GÜN`}
-            </p>
-          ) : started ? (
-            <p className={`display ${styles.started}`}>BAŞLADI</p>
-          ) : (
-            <div className={styles.units}>
-              {(
-                [
-                  ["GÜN", parts?.days],
-                  ["SAAT", parts?.hours],
-                  ["DK", parts?.minutes],
-                  ["SN", parts?.seconds],
-                ] as const
-              ).map(([label, value]) => (
-                <div key={label} className={styles.unit}>
-                  <span className={`display ${styles.value}`}>
-                    {value === undefined ? "--" : label === "GÜN" ? value : pad(value)}
-                  </span>
-                  <span className={styles.unitLabel}>{label}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {concert.ticketUrl ? (
-          <a
-            href={concert.ticketUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.cta}
-            draggable={false}
-            onClick={() => trackConcert(concert.id, "ticket")}
-            onAuxClick={() => trackConcert(concert.id, "ticket")}
-          >
-            {concert.soldOut ? "BUBİLET’TE GÖR ↗" : "BİLET AL ↗"}
-          </a>
-        ) : null}
-
-        <div className={styles.tools}>
           <button
             type="button"
             className={styles.tool}
@@ -161,7 +109,7 @@ export function ConcertFeatured({ concert }: Props) {
               downloadIcs(concert);
             }}
           >
-            TAKVİME EKLE
+            Takvime ekle
           </button>
           <a
             className={styles.tool}
@@ -170,7 +118,7 @@ export function ConcertFeatured({ concert }: Props) {
             rel="noopener noreferrer"
             onClick={() => trackConcert(concert.id, "calendar")}
           >
-            GOOGLE TAKVİM ↗
+            Google Takvim
           </a>
           <a
             className={styles.tool}
@@ -179,17 +127,15 @@ export function ConcertFeatured({ concert }: Props) {
             rel="noopener noreferrer"
             onClick={() => trackConcert(concert.id, "maps")}
           >
-            YOL TARİFİ ↗
+            Yol tarifi
           </a>
           <button type="button" className={styles.tool} onClick={share}>
-            PAYLAŞ
+            Paylaş
           </button>
         </div>
-        {note ? (
-          <p className={styles.note} aria-live="polite">
-            {note}
-          </p>
-        ) : null}
+        <p className={styles.facts} aria-live="polite">
+          {note}
+        </p>
       </div>
     </article>
   );

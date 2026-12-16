@@ -20,11 +20,8 @@
 .screen {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #040603;
+  background: var(--bg);
   border: 1px solid var(--line);
-  box-shadow:
-    0 0 0 1px var(--sehinsah-green-faint),
-    0 28px 60px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
 
@@ -54,7 +51,7 @@
   padding: 0;
   overflow: hidden;
   cursor: pointer;
-  background: #040603;
+  background: var(--bg);
   transition: opacity 0.5s ease, visibility 0.5s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -85,9 +82,6 @@
 .shade {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(4, 6, 3, 0) 35%, rgba(4, 6, 3, 0.62) 100%),
-    linear-gradient(180deg, rgba(4, 6, 3, 0.1) 40%, rgba(4, 6, 3, 0.82) 100%);
 }
 
 .playWrap {
@@ -108,17 +102,15 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 0;
   color: #051009;
-  background: var(--sehinsah-green);
-  box-shadow: 0 0 0 1px rgba(122, 255, 174, 0.7), 0 10px 34px rgba(0, 0, 0, 0.55), 0 0 36px var(--sehinsah-green-glow);
+  background: var(--accent);
   transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
 }
 
 .poster:hover .play,
 .poster:focus-visible .play {
   transform: scale(1.08);
-  box-shadow: 0 0 0 1px rgba(122, 255, 174, 0.9), 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 56px var(--sehinsah-green-glow);
 }
 
 .poster:active .play {
@@ -135,8 +127,8 @@
 .ring {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  border: 1px solid var(--sehinsah-green);
+  border-radius: 0;
+  border: 1px solid var(--accent-text);
   opacity: 0;
   animation: ringPulse 2.8s ease-out infinite;
 }
@@ -153,7 +145,7 @@
 }
 
 .poster:focus-visible {
-  outline: 2px solid var(--sehinsah-green);
+  outline: 2px solid var(--accent-text);
   outline-offset: -4px;
 }
 
@@ -171,14 +163,13 @@
 .posterKicker {
   font-size: 0.58rem;
   letter-spacing: 0.26em;
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .posterTitle {
   font-size: clamp(0.95rem, 2.2vw, 1.25rem);
   line-height: 1.2;
   color: var(--text);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -191,9 +182,9 @@
   width: clamp(5.5rem, 16%, 7.5rem);
   aspect-ratio: 1;
   margin: calc(clamp(5.5rem, 16%, 7.5rem) / -2) 0 0 calc(clamp(5.5rem, 16%, 7.5rem) / -2);
-  border-radius: 50%;
+  border-radius: 0;
   border: 2px solid transparent;
-  border-top-color: var(--sehinsah-green);
+  border-top-color: var(--accent-text);
   animation: spin 0.9s linear infinite;
 }
 
@@ -225,9 +216,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(4, 6, 3, 0.78) 100%),
-    linear-gradient(rgba(4, 6, 3, 0.25), rgba(4, 6, 3, 0.25));
 }
 
 .coverArt {
@@ -235,7 +223,6 @@
   height: 82%;
   aspect-ratio: 1;
   border: 1px solid var(--line);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--sehinsah-green-faint);
   animation: coverBreath 9s ease-in-out infinite alternate;
 }
 
@@ -289,8 +276,8 @@
 
 .trackPage:hover,
 .trackPage:focus-visible {
-  color: var(--sehinsah-green);
-  background: var(--sehinsah-green-faint);
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .fromRelease {
@@ -313,13 +300,13 @@
 
 .track:hover {
   color: var(--text);
-  background: var(--sehinsah-green-faint);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .trackActive {
   color: var(--text);
-  border-left-color: var(--sehinsah-green);
-  background: var(--sehinsah-green-faint);
+  border-left-color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .trackNo {
@@ -350,8 +337,8 @@
 .clipBadge {
   font-size: 0.58rem;
   letter-spacing: 0.18em;
-  color: var(--sehinsah-green);
-  border: 1px solid var(--sehinsah-green-line);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-text);
   padding: 0.18rem 0.4rem;
 }
 
@@ -386,33 +373,29 @@
 }
 
 .artist:hover {
-  color: var(--sehinsah-green);
+  color: var(--accent-text);
 }
 
 .facts {
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: 0;
   border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
 }
 
 .facts > div {
-  padding: 0.7rem 0.85rem;
-  border-right: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .facts dt {
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
   color: var(--text-muted);
 }
 
 .facts dd {
-  margin: 0.25rem 0 0;
-  font-size: 0.95rem;
+  margin: 0;
+  text-align: right;
 }
 
 .actions {
@@ -429,14 +412,13 @@
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   color: #051009;
-  background: var(--sehinsah-green);
-  border: 1px solid rgba(122, 255, 174, 0.74);
+  background: var(--accent);
+  border: 1px solid var(--accent-text);
   transition: box-shadow 0.25s ease, transform 0.25s var(--ease);
 }
 
 .primary:hover,
 .primary:focus-visible {
-  box-shadow: 0 0 26px var(--sehinsah-green-glow);
   transform: translateY(-2px);
 }
 

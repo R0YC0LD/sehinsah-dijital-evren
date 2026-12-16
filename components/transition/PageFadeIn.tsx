@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { PAGE_REVEAL_EVENT } from "@/lib/transitionEvents";
+import { MORPH_CLASS, PAGE_REVEAL_EVENT } from "@/lib/transitionEvents";
 import styles from "./PageFadeIn.module.css";
 
 const SAFETY_MS = 2600;
@@ -17,7 +17,7 @@ export function PageFadeIn({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     if (prevPathname.current === pathname) return;
     prevPathname.current = pathname;
-    if (reduced) return;
+    if (reduced || document.documentElement.classList.contains(MORPH_CLASS)) return;
 
     setRevealed(false);
 

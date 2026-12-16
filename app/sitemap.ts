@@ -19,6 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...["muzik", "konserler"].map((path) => ({
+      url: `${siteUrl}/${path}`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+    })),
     {
       url: `${siteUrl}/hakkinda`,
       lastModified: now,

@@ -47,7 +47,7 @@ export function BioTeaser() {
         }}
         aria-label="Kartı gizle"
       >
-        ✕
+        KAPAT
       </button>
       <button
         type="button"
@@ -57,9 +57,8 @@ export function BioTeaser() {
           router.push("/hakkinda");
         }}
       >
-        <p className={styles.eyebrow}>MERAK ETTİN Mİ?</p>
         <p className={styles.question}>Ufuk Yıkılmaz kimdir?</p>
-        <span className={styles.cta}>HİKAYEYİ OKU →</span>
+        <span className={styles.cta}>HİKAYEYİ OKU</span>
       </button>
     </aside>
   );

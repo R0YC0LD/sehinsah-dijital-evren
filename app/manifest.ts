@@ -16,8 +16,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#040603",
-    theme_color: "#040603",
+    background_color: "#09100c",
+    theme_color: "#09100c",
     categories: ["music", "entertainment"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
@@ -25,8 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Müzik", short_name: "Müzik", url: "/#muzik", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Konser Takvimi", short_name: "Takvim", url: "/#takvim", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Müzik", short_name: "Müzik", url: "/muzik", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Konser Takvimi", short_name: "Takvim", url: "/konserler", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Mağaza", short_name: "Mağaza", url: "/magaza", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };

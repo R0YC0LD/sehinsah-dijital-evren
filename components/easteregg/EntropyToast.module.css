@@ -9,17 +9,14 @@
   align-items: center;
   min-width: min(88vw, 290px);
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: 0;
   color: var(--text);
   background: linear-gradient(
     135deg,
-    rgba(49, 247, 125, 0.08),
-    rgba(5, 5, 5, 0.94)
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    var(--bg)
   );
-  border: 1px solid rgba(49, 247, 125, 0.26);
-  box-shadow:
-    0 16px 42px rgba(0, 0, 0, 0.52),
-    0 0 24px rgba(49, 247, 125, 0.1);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -37,7 +34,6 @@
   width: 28px;
   height: 28px;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(49, 247, 125, 0.2));
 }
 
 .copy {
@@ -69,16 +65,15 @@
 .progress {
   grid-column: 1 / -1;
   height: 2px;
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .fill {
   display: block;
   height: 100%;
   background: var(--sehinsah-green, #31f77d);
-  box-shadow: 0 0 10px rgba(49, 247, 125, 0.28);
   transition: width 220ms ease;
 }
 
